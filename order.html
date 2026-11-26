@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Демонстрационная форма заявки учебного интернет-магазина.">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>Заявка — ShopProject</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-logo" href="index.html" aria-label="ShopProject — главная страница">
+        <span class="site-logo__mark" aria-hidden="true">S</span>
+        <span>ShopProject</span>
+      </a>
+      <button class="site-nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Открыть навигацию">
+        <span class="site-nav-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="site-nav-toggle__label">Меню</span>
+      </button>
+      <nav class="site-nav" id="primary-navigation" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="index.html">Главная</a></li>
+        <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+        <li><a class="site-nav__link" href="product.html">Товар</a></li>
+        <li><a class="site-nav__link" href="order.html" aria-current="page">Заявка</a></li>
+        <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="site-main container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="index.html">Главная</a>
+        <span aria-current="page">Заявка</span>
+      </nav>
+
+    <section class="page-intro" aria-labelledby="page-title">
+      <p class="eyebrow">Связаться с нами</p>
+      <h1 id="page-title">Оформление заявки</h1>
+      <p>Заполните форму. Браузер проверит введённые данные и покажет результат. Отправка на сервер в этом проекте не настроена.</p>
+    </section>
+    <section class="form-layout" aria-label="Форма заявки">
+      <div class="form-layout__aside">
+        <h2>Перед отправкой</h2>
+        <p>Проверьте контактные данные и выберите товар. Обязательные поля отмечены звёздочкой.</p>
+        <ul class="check-list">
+          <li>Имя — не менее двух символов</li>
+          <li>Электронная почта — в корректном формате</li>
+          <li>Согласие — обязательный пункт</li>
+        </ul>
+      </div>
+      <form class="content-form" id="order-page-form" aria-labelledby="page-title" data-validate-form novalidate>
+      <div class="form-field">
+        <label class="form-label" for="order-name">Имя *</label>
+        <input class="form-input" id="order-name" name="name" type="text" autocomplete="name" minlength="2" required placeholder="Введите имя" aria-describedby="order-name-error">
+        
+        <p class="field-error" id="order-name-error" hidden></p>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="order-email">Электронная почта *</label>
+        <input class="form-input" id="order-email" name="email" type="email" autocomplete="email" required placeholder="name@example.com" aria-describedby="order-email-error">
+        
+        <p class="field-error" id="order-email-error" hidden></p>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="order-phone">Телефон</label>
+        <input class="form-input" id="order-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (900) 000-00-00" aria-describedby="order-phone-hint order-phone-error">
+        <small class="field-hint" id="order-phone-hint">Укажите номер, по которому с вами можно связаться.</small>
+        <p class="field-error" id="order-phone-error" hidden></p>
+      </div>
+        <div class="form-field">
+          <label class="form-label" for="order-product">Товар *</label>
+          <select class="form-select" id="order-product" name="product" required aria-describedby="order-product-error">
+            <option value="">Выберите товар</option>
+            <option value="Ноутбук StudyBook 14">Ноутбук StudyBook 14</option>
+            <option value="Наушники SoundWave">Наушники SoundWave</option>
+            <option value="Клавиатура KeyBoard Mini">Клавиатура KeyBoard Mini</option>
+            <option value="Колонка SoundCube">Колонка SoundCube</option>
+            <option value="Консультация">Нужна консультация</option>
+          </select>
+          <p class="field-error" id="order-product-error" hidden></p>
+        </div>
+      <div class="form-field form-field--wide">
+        <label class="form-label" for="order-comment">Комментарий</label>
+        <textarea class="form-textarea" id="order-comment" name="comment" rows="5" placeholder="Дополнительная информация" aria-describedby="order-comment-error"></textarea>
+        
+        <p class="field-error" id="order-comment-error" hidden></p>
+      </div>
+        <div class="form-field form-field--checkbox">
+          <input id="order-agreement" name="agreement" type="checkbox" required aria-describedby="order-agreement-error">
+          <label for="order-agreement">Я согласен(на) с демонстрационной обработкой данных *</label>
+          <p class="field-error" id="order-agreement-error" hidden></p>
+        </div>
+        <div class="form-actions">
+          <button class="button" type="submit">Проверить заявку</button>
+          <button class="button button--secondary" type="reset">Очистить форму</button>
+        </div>
+        <p class="form-status" id="order-page-status" role="status" aria-live="polite" hidden></p>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <a class="site-logo site-logo--footer" href="index.html">
+          <span class="site-logo__mark" aria-hidden="true">S</span>
+          <span>ShopProject</span>
+        </a>
+        <p class="site-footer__note">Учебный проект по дисциплине «Фронтенд и бэкенд разработка».</p>
+      </div>
+      <div class="site-footer__links">
+        <a href="catalog.html">Каталог</a>
+        <a href="order.html">Оформить заявку</a>
+        <a href="contacts.html">Контакты</a>
+      </div>
+      <p class="site-footer__copyright">© 2026 ShopProject. Учебный проект.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

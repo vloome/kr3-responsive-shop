@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Описание учебного товара StudyBook 14 и таблица его характеристик.">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>Ноутбук StudyBook 14 — ShopProject</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-logo" href="index.html" aria-label="ShopProject — главная страница">
+        <span class="site-logo__mark" aria-hidden="true">S</span>
+        <span>ShopProject</span>
+      </a>
+      <button class="site-nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Открыть навигацию">
+        <span class="site-nav-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="site-nav-toggle__label">Меню</span>
+      </button>
+      <nav class="site-nav" id="primary-navigation" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="index.html">Главная</a></li>
+        <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+        <li><a class="site-nav__link" href="product.html" aria-current="page">Товар</a></li>
+        <li><a class="site-nav__link" href="order.html">Заявка</a></li>
+        <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="site-main container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="index.html">Главная</a>
+        <span aria-current="page">Ноутбук StudyBook 14</span>
+      </nav>
+
+    <section class="product-detail" aria-labelledby="product-title">
+      <div class="product-detail__media">
+        <picture>
+          <source media="(min-width: 900px)" srcset="images/product-1-960.jpg">
+          <source media="(min-width: 600px)" srcset="images/product-1-640.jpg">
+          <img class="product-detail__image" src="images/product-1-480.jpg" srcset="images/product-1-480.jpg 480w, images/product-1-640.jpg 640w, images/product-1-960.jpg 960w" sizes="(max-width: 599px) 100vw, (max-width: 899px) 80vw, 50vw" alt="Ноутбук StudyBook 14 в серебристом корпусе" width="960" height="720" fetchpriority="high">
+        </picture>
+      </div>
+      <div class="product-detail__content">
+        <p class="eyebrow">Компьютеры / Учебная серия</p>
+        <h1 id="product-title">Ноутбук StudyBook 14</h1>
+        <p class="product-detail__lead">Компактная модель для учёбы, работы с документами, видеосвязи и повседневных задач.</p>
+        <p class="product-detail__price">44 990 ₽</p>
+        <ul class="feature-list">
+          <li>Экран 14 дюймов</li>
+          <li>Тонкий корпус и небольшой вес</li>
+          <li>Встроенная камера и микрофон</li>
+        </ul>
+        <div class="product-detail__actions">
+          <a class="button" href="order.html?product=Ноутбук%20StudyBook%2014">Оформить заявку</a>
+          <a class="button button--secondary" href="catalog.html">Вернуться в каталог</a>
+        </div>
+        <p class="demo-note">Характеристики приведены для учебного примера и не относятся к реальной модели.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="spec-title">
+      <div class="section-heading">
+        <p class="eyebrow">Подробная информация</p>
+        <h2 id="spec-title">Характеристики товара</h2>
+      </div>
+      <div class="table-wrapper" role="region" tabindex="0" aria-label="Таблица характеристик. На узком экране строки отображаются карточками.">
+        <table class="product-table">
+          <caption>Основные характеристики ноутбука StudyBook 14</caption>
+          <thead>
+            <tr><th scope="col">Параметр</th><th scope="col">Значение</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Диагональ экрана</th><td data-label="Значение">14 дюймов</td></tr>
+            <tr><th scope="row">Разрешение</th><td data-label="Значение">1920 × 1080</td></tr>
+            <tr><th scope="row">Оперативная память</th><td data-label="Значение">16 ГБ</td></tr>
+            <tr><th scope="row">Накопитель</th><td data-label="Значение">SSD 512 ГБ</td></tr>
+            <tr><th scope="row">Подключение</th><td data-label="Значение">Wi-Fi, Bluetooth, USB-C</td></tr>
+            <tr><th scope="row">Гарантия</th><td data-label="Значение">12 месяцев (условие учебного примера)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <a class="site-logo site-logo--footer" href="index.html">
+          <span class="site-logo__mark" aria-hidden="true">S</span>
+          <span>ShopProject</span>
+        </a>
+        <p class="site-footer__note">Учебный проект по дисциплине «Фронтенд и бэкенд разработка».</p>
+      </div>
+      <div class="site-footer__links">
+        <a href="catalog.html">Каталог</a>
+        <a href="order.html">Оформить заявку</a>
+        <a href="contacts.html">Контакты</a>
+      </div>
+      <p class="site-footer__copyright">© 2026 ShopProject. Учебный проект.</p>
+    </div>
+  </footer>
+
+  <p class="global-status container" id="global-form-status" role="status" aria-live="polite" hidden></p>
+</body>
+</html>

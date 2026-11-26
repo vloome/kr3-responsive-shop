@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Каталог учебного интернет-магазина: компьютеры, аудио и аксессуары.">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>Каталог — ShopProject</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-logo" href="index.html" aria-label="ShopProject — главная страница">
+        <span class="site-logo__mark" aria-hidden="true">S</span>
+        <span>ShopProject</span>
+      </a>
+      <button class="site-nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Открыть навигацию">
+        <span class="site-nav-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="site-nav-toggle__label">Меню</span>
+      </button>
+      <nav class="site-nav" id="primary-navigation" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="index.html">Главная</a></li>
+        <li><a class="site-nav__link" href="catalog.html" aria-current="page">Каталог</a></li>
+        <li><a class="site-nav__link" href="product.html">Товар</a></li>
+        <li><a class="site-nav__link" href="order.html">Заявка</a></li>
+        <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="site-main container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="index.html">Главная</a>
+        <span aria-current="page">Каталог</span>
+      </nav>
+
+    <section class="page-intro" aria-labelledby="page-title">
+      <p class="eyebrow">Ассортимент</p>
+      <h1 id="page-title">Каталог товаров</h1>
+      <p>Найдите подходящий товар. Поиск, фильтр по категории и сортировка работают на стороне браузера.</p>
+    </section>
+    <div class="catalog-layout">
+      <aside class="catalog-filters" aria-labelledby="filters-title">
+        <div class="catalog-filters__heading">
+          <h2 id="filters-title">Фильтры</h2>
+          <button class="text-button" type="button" id="reset-filters">Сбросить</button>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="product-search">Поиск по товарам</label>
+          <input class="form-input" id="product-search" type="search" placeholder="Например, ноутбук" autocomplete="off">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="category-filter">Категория</label>
+          <select class="form-select" id="category-filter">
+            <option value="all">Все категории</option>
+            <option value="laptop">Компьютеры</option>
+            <option value="audio">Аудио</option>
+            <option value="accessories">Аксессуары</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="sort-products">Сортировка</label>
+          <select class="form-select" id="sort-products">
+            <option value="default">По умолчанию</option>
+            <option value="price-asc">Сначала дешевле</option>
+            <option value="price-desc">Сначала дороже</option>
+            <option value="name">По названию</option>
+          </select>
+        </div>
+        <p class="filter-note">Фильтры демонстрационные: они изменяют отображение карточек без обращения к серверу.</p>
+      </aside>
+      <section class="catalog-results" aria-labelledby="results-title">
+        <div class="catalog-results__top">
+          <h2 id="results-title">Товары</h2>
+          <p id="catalog-count" class="results-count" aria-live="polite">Найдено товаров: 4</p>
+        </div>
+        <div class="products-grid" id="catalog-grid">
+        <article class="product-card" data-product-card data-category="laptop" data-name="ноутбук studybook 14" data-price="44990">
+          <a class="product-card__image-link" href="product.html" aria-label="Подробнее: Ноутбук StudyBook 14">
+            <img class="product-card__image" src="images/product-1-640.jpg" alt="Серебристый ноутбук StudyBook 14" width="640" height="480" loading="lazy">
+          </a>
+          <div class="product-card__body">
+            <p class="product-card__category">Компьютеры</p>
+            <h3 class="product-card__title"><a href="product.html">Ноутбук StudyBook 14</a></h3>
+            <p class="product-card__description">Учебный товар из каталога ShopProject.</p>
+            <div class="product-card__bottom">
+              <strong class="product-card__price">44 990 ₽</strong>
+              <a class="button button--small" href="product.html">Подробнее</a>
+            </div>
+          </div>
+        </article>
+        <article class="product-card" data-product-card data-category="audio" data-name="наушники soundwave" data-price="3990">
+          <a class="product-card__image-link" href="order.html?product=Наушники%20SoundWave" aria-label="Заказать: Наушники SoundWave">
+            <img class="product-card__image" src="images/product-2.jpg" alt="Чёрные беспроводные наушники SoundWave" width="640" height="480" loading="lazy">
+          </a>
+          <div class="product-card__body">
+            <p class="product-card__category">Аудио</p>
+            <h3 class="product-card__title"><a href="order.html?product=Наушники%20SoundWave">Наушники SoundWave</a></h3>
+            <p class="product-card__description">Учебный товар из каталога ShopProject.</p>
+            <div class="product-card__bottom">
+              <strong class="product-card__price">3 990 ₽</strong>
+              <a class="button button--small" href="order.html?product=Наушники%20SoundWave">Заказать</a>
+            </div>
+          </div>
+        </article>
+        <article class="product-card" data-product-card data-category="accessories" data-name="клавиатура keyboard mini" data-price="2490">
+          <a class="product-card__image-link" href="order.html?product=Клавиатура%20KeyBoard%20Mini" aria-label="Заказать: Клавиатура KeyBoard Mini">
+            <img class="product-card__image" src="images/product-3.jpg" alt="Компактная клавиатура KeyBoard Mini" width="640" height="480" loading="lazy">
+          </a>
+          <div class="product-card__body">
+            <p class="product-card__category">Аксессуары</p>
+            <h3 class="product-card__title"><a href="order.html?product=Клавиатура%20KeyBoard%20Mini">Клавиатура KeyBoard Mini</a></h3>
+            <p class="product-card__description">Учебный товар из каталога ShopProject.</p>
+            <div class="product-card__bottom">
+              <strong class="product-card__price">2 490 ₽</strong>
+              <a class="button button--small" href="order.html?product=Клавиатура%20KeyBoard%20Mini">Заказать</a>
+            </div>
+          </div>
+        </article>
+        <article class="product-card" data-product-card data-category="audio" data-name="колонка soundcube" data-price="3290">
+          <a class="product-card__image-link" href="order.html?product=Колонка%20SoundCube" aria-label="Заказать: Колонка SoundCube">
+            <img class="product-card__image" src="images/product-4.jpg" alt="Портативная колонка SoundCube" width="640" height="480" loading="lazy">
+          </a>
+          <div class="product-card__body">
+            <p class="product-card__category">Аудио</p>
+            <h3 class="product-card__title"><a href="order.html?product=Колонка%20SoundCube">Колонка SoundCube</a></h3>
+            <p class="product-card__description">Учебный товар из каталога ShopProject.</p>
+            <div class="product-card__bottom">
+              <strong class="product-card__price">3 290 ₽</strong>
+              <a class="button button--small" href="order.html?product=Колонка%20SoundCube">Заказать</a>
+            </div>
+          </div>
+        </article>
+        </div>
+        <p class="empty-state" id="catalog-empty" hidden>По вашему запросу ничего не найдено. Измените параметры фильтра.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <a class="site-logo site-logo--footer" href="index.html">
+          <span class="site-logo__mark" aria-hidden="true">S</span>
+          <span>ShopProject</span>
+        </a>
+        <p class="site-footer__note">Учебный проект по дисциплине «Фронтенд и бэкенд разработка».</p>
+      </div>
+      <div class="site-footer__links">
+        <a href="catalog.html">Каталог</a>
+        <a href="order.html">Оформить заявку</a>
+        <a href="contacts.html">Контакты</a>
+      </div>
+      <p class="site-footer__copyright">© 2026 ShopProject. Учебный проект.</p>
+    </div>
+  </footer>
+
+  <p class="global-status container" id="global-form-status" role="status" aria-live="polite" hidden></p>
+</body>
+</html>
