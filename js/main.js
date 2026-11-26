@@ -3,9 +3,6 @@
   Серверная отправка заявок не реализована: формы только проверяются в браузере.
 */
 
-// Если JavaScript отключён, меню остаётся полностью раскрытым.
-document.documentElement.classList.add('js');
-
 document.addEventListener('DOMContentLoaded', () => {
   initMobileNavigation();
   initOrderDialog();
@@ -16,38 +13,38 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 function initMobileNavigation() {
-  document.querySelectorAll('.site-nav-toggle').forEach((toggle) => {
-    const navId = toggle.getAttribute('aria-controls');
-    const nav = navId ? document.getElementById(navId) : null;
-    if (!nav) return;
+  const toggle = document.querySelector('.site-nav-toggle');
+  if (!toggle) return;
 
-    const setOpen = (open) => {
-      nav.classList.toggle('is-open', open);
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Закрыть навигацию' : 'Открыть навигацию');
-      const label = toggle.querySelector('.site-nav-toggle__label');
-      if (label) label.textContent = open ? 'Закрыть' : 'Меню';
-    };
+  const navId = toggle.getAttribute('aria-controls');
+  const navigation = navId ? document.getElementById(navId) : null;
+  if (!navigation) return;
 
-    toggle.addEventListener('click', () => {
-      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
-    });
+  const setExpanded = (expanded) => {
+    navigation.classList.toggle('is-open', expanded);
+    toggle.setAttribute('aria-expanded', String(expanded));
+    toggle.setAttribute('aria-label', expanded ? 'Закрыть навигацию' : 'Открыть навигацию');
+  };
 
-    nav.addEventListener('click', (event) => {
-      if (event.target.closest('a')) setOpen(false);
-    });
+  toggle.addEventListener('click', () => {
+    setExpanded(toggle.getAttribute('aria-expanded') !== 'true');
+  });
 
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-        setOpen(false);
-        toggle.focus();
-      }
-    });
+  navigation.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setExpanded(false));
+  });
 
-    document.addEventListener('click', (event) => {
-      if (toggle.getAttribute('aria-expanded') !== 'true') return;
-      if (!nav.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
-    });
+  document.addEventListener('click', (event) => {
+    if (!navigation.contains(event.target) && !toggle.contains(event.target)) {
+      setExpanded(false);
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setExpanded(false);
+      toggle.focus();
+    }
   });
 }
 
